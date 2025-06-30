@@ -22,7 +22,9 @@ UImGuiDemo::Instance::Instance() noexcept
     {
         .titlebarComponents = { reinterpret_cast<UImGui::TitlebarComponent*>(&title) },
         .windowComponents = { reinterpret_cast<UImGui::WindowComponent*>(&demoWindow) },
+#ifdef __APPLE__
         .customRenderer = &metalRenderer,
+#endif
         UIMGUI_INIT_INFO_DEFAULT_DIRS,
     };
 }
