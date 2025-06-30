@@ -1,0 +1,29 @@
+The Metal renderer uses Apple's Metal API, which is exclusive to Apple's family of operating systems.
+
+## Testing the Metal renderer
+Add the following line to `Config/cmake/UImGuiDemo.cmake`:
+```cmake
+set(IMGUI_BUILD_WITH_METAL ON)
+```
+In `Source/Instance.hpp` you can include it like this:
+```cpp
+#ifdef __APPLE__
+    #include <UImGuiRendererExamples/metal/metal.hpp>
+#endif
+```
+And create an instance of the `UImGuiRendererExamples::MetalRenderer` as a member variable inside the `UImGuiDemo::Instance` class.
+
+After that, in `Source/Instance.cpp`, make sure your constructor looks like this:
+```cpp
+
+UImGuiDemo::Instance::Instance() noexcept
+{
+    initInfo =
+    {
+        .titlebarComponents = { reinterpret_cast<UImGui::TitlebarComponent*>(&title) },
+        .windowComponents = { reinterpret_cast<UImGui::WindowComponent*>(&demoWindow) },
+        .customRenderer = &metalRenderer,
+        UIMGUI_INIT_INFO_DEFAULT_DIRS,
+    };
+}
+```
