@@ -54,4 +54,4 @@ UImGuiDemo::Instance::Instance() noexcept
 ```
 
 ### Testing
-The example bgfx renderer can run on any desktop operating system. It can also be compiled with Emscripten for using it in WASM
+The example bgfx renderer can run on any operating system that is supported by the framework. It can also be compiled with [Emscripten](https://emscripten.org) for targeting WASM.
