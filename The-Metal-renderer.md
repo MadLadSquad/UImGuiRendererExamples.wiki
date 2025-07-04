@@ -29,3 +29,29 @@ UImGuiDemo::Instance::Instance() noexcept
     };
 }
 ```
+
+
+## Testing the custom texture renderer
+A custom texture renderer is also provided. To use it, include the following in `Source/Instance.hpp`:
+```cpp
+#ifdef __APPLE__
+    #include <UImGuiRendererExamples/metal/metal.hpp>
+    #include <UImGuiRendererExamples/metal/metal_texture.hpp>
+#endif
+```
+Create an instance of `UImGuiRendererExamples::MetalTexture` as a member variable inside the `UImGuiDemo::Instance` class and then pass the instance to the init info:
+```cpp
+UImGuiDemo::Instance::Instance() noexcept
+{
+    initInfo =
+    {
+        .titlebarComponents = { reinterpret_cast<UImGui::TitlebarComponent*>(&title) },
+        .windowComponents = { reinterpret_cast<UImGui::WindowComponent*>(&demoWindow) },
+#ifdef __APPLE__
+        .customRenderer = &metalRenderer,
+        .customTexture = &metalTexture
+#endif
+        UIMGUI_INIT_INFO_DEFAULT_DIRS,
+    };
+}
+```
