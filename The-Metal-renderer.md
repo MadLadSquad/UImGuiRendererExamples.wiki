@@ -30,7 +30,6 @@ UImGuiDemo::Instance::Instance() noexcept
 }
 ```
 
-
 ## Testing the custom texture renderer
 A custom texture renderer is also provided. To use it, include the following in `Source/Instance.hpp`:
 ```cpp
