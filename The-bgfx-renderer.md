@@ -34,7 +34,7 @@ option(BGFX_CONFIG_MULTITHREADED "Build bgfx with multithreaded configuration" O
 > [!TIP]
 > For faster compile times you can also disable `BGFX_BUILD_TOOLS`, `BGFX_BUILD_EXAMPLES` and `BGFX_INSTALL`
 
-### Integrating
+### Integrating the renderer
 In `Source/Instance.hpp` include the bgfx renderer:
 ```cpp
 #include <UImGuiRendererExamples/bgfx/bgfx.hpp>
@@ -50,6 +50,27 @@ UImGuiDemo::Instance::Instance() noexcept
         .titlebarComponents = { reinterpret_cast<UImGui::TitlebarComponent*>(&title) },
         .windowComponents = { reinterpret_cast<UImGui::WindowComponent*>(&demoWindow) },
         .customRenderer = &bgfxRenderer,
+        UIMGUI_INIT_INFO_DEFAULT_DIRS,
+    };
+}
+```
+
+### Integrating the custom texture
+A custom texture renderer is also provided. To use it, include the following in `Source/Instance.hpp`:
+```cpp
+#include <UImGuiRendererExamples/bgfx/bgfx.hpp>
+#include <UImGuiRendererExamples/bgfx/bgfx_texture.hpp>
+```
+Create an instance of `UImGuiRendererExamples::BGFXTexture` as a member variable inside the `UImGuiDemo::Instance` class and then pass the instance to the init info:
+```cpp
+UImGuiDemo::Instance::Instance() noexcept
+{
+    initInfo =
+    {
+        .titlebarComponents = { reinterpret_cast<UImGui::TitlebarComponent*>(&title) },
+        .windowComponents = { reinterpret_cast<UImGui::WindowComponent*>(&demoWindow) },
+        .customRenderer = &bgfxRenderer,
+        .customTexture = &bgfxTexture
         UIMGUI_INIT_INFO_DEFAULT_DIRS,
     };
 }
