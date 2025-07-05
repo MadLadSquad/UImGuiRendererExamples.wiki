@@ -1,5 +1,5 @@
 - [Home](https://github.com/MadLadSquad/UImGuiRendererExamples/wiki/Home)
 - [Setting up a testing environment](https://github.com/MadLadSquad/UImGuiRendererExamples/wiki/Setting-up-a-testing-environment)
 - [The Metal renderer](https://github.com/MadLadSquad/UImGuiRendererExamples/wiki/The-Metal-renderer)
-- The DirectX renderers
+- The DirectX 12 renderer
 - [The bgfx renderer](https://github.com/MadLadSquad/UImGuiRendererExamples/wiki/The-bgfx-renderer)
