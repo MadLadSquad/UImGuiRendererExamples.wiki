@@ -5,7 +5,7 @@ Add the following line to `Config/cmake/UImGuiDemo.cmake`:
 ```cmake
 set(IMGUI_BUILD_WITH_METAL ON)
 ```
-In `Source/Instance.hpp` you can include it like this:
+In `Source/Instance.hpp`, you can include it like this:
 ```cpp
 #ifdef __APPLE__
     #include <UImGuiRendererExamples/metal/metal.hpp>

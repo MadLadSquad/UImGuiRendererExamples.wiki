@@ -6,7 +6,7 @@ In your root project directory, clone [bgfx.cmake](https://github.com/bkaradzic/
 ```
 user $ git clone https://github.com/bkaradzic/bgfx.cmake --recursive
 ```
-Next, in your `Config/cmake/UImGuiDemo.cmake` make sure your custom setup and compile steps look like this:
+Next, in your `Config/cmake/UImGuiDemo.cmake`, make sure your custom setup and compile steps look like this:
 ```cmake
 function(custom_setup_step)
     add_subdirectory(bgfx.cmake/)
@@ -39,19 +39,19 @@ function(custom_compile_step)
     include_directories(bgfx.cmake/bgfx/include bgfx.cmake/bx/include bgfx.cmake/bimg/include)
 endfunction()
 ```
-In `bgfx.cmake/CMakeLists.txt` make sure to explicitly disable `BGFX_CONFIG_MULTITHREADED`:
+In `bgfx.cmake/CMakeLists.txt`, make sure to explicitly disable `BGFX_CONFIG_MULTITHREADED`:
 ```cmake
 option(BGFX_CONFIG_MULTITHREADED "Build bgfx with multithreaded configuration" OFF)
 ```
 
 > [!CAUTION]
-> Leaving `BGFX_CONFIG_MULTITHREADED` will result in nothing being output to the screen as the example backend code is not written to be used in a multithreaded configuration
+> Leaving `BGFX_CONFIG_MULTITHREADED` enabled will result in nothing being output to the screen, as the example backend code is not written to be used in a multithreaded configuration.
 
 > [!TIP]
-> For faster compile times you can also disable `BGFX_BUILD_TOOLS`, `BGFX_BUILD_EXAMPLES` and `BGFX_INSTALL`
+> For faster compile times, you can also disable `BGFX_BUILD_TOOLS`, `BGFX_BUILD_EXAMPLES` and `BGFX_INSTALL`.
 
 ### Integrating the renderer
-In `Source/Instance.hpp` include the bgfx renderer:
+In `Source/Instance.hpp`, include the bgfx renderer:
 ```cpp
 #include <UImGuiRendererExamples/bgfx/bgfx.hpp>
 ```
