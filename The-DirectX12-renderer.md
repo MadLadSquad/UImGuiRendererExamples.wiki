@@ -1,6 +1,6 @@
-The DirectX12 renderer uses Microsoft's DirectX12, which is exclusive to Windows-based operating systems.
+The DirectX 12 renderer uses Microsoft's DirectX 12, which is exclusive to Windows-based operating systems.
 
-## Testing the DirectX12 renderer
+## Testing the DirectX 12 renderer
 Add the following line to `Config/cmake/UImGuiDemo.cmake`:
 ```cmake
 set(IMGUI_BUILD_WITH_DX12 ON)
@@ -50,7 +50,7 @@ UImGuiDemo::Instance::Instance() noexcept
         .windowComponents = { reinterpret_cast<UImGui::WindowComponent*>(&demoWindow) },
 #ifdef _WIN32
         .customRenderer = &dx12Renderer,
-        .customTexture = &dx12Texture
+        .customTexture = &dx12Texture,
 #endif
         UIMGUI_INIT_INFO_DEFAULT_DIRS,
     };

@@ -48,7 +48,7 @@ UImGuiDemo::Instance::Instance() noexcept
         .windowComponents = { reinterpret_cast<UImGui::WindowComponent*>(&demoWindow) },
 #ifdef __APPLE__
         .customRenderer = &metalRenderer,
-        .customTexture = &metalTexture
+        .customTexture = &metalTexture,
 #endif
         UIMGUI_INIT_INFO_DEFAULT_DIRS,
     };

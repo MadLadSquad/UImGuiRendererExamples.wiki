@@ -55,7 +55,7 @@ In `Source/Instance.hpp`, include the bgfx renderer:
 ```cpp
 #include <UImGuiRendererExamples/bgfx/bgfx.hpp>
 ```
-And create an instance of the `UImGuiRendererExamples::BGFXRenderer` class inside the instance.
+And create an instance of the `UImGuiRendererExamples::BGFXRenderer` class as a member variable inside the `UImGuiDemo::Instance` class.
 
 After that, in `Source/Instance.cpp`, make sure your constructor looks like this:
 ```cpp
@@ -86,7 +86,7 @@ UImGuiDemo::Instance::Instance() noexcept
         .titlebarComponents = { reinterpret_cast<UImGui::TitlebarComponent*>(&title) },
         .windowComponents = { reinterpret_cast<UImGui::WindowComponent*>(&demoWindow) },
         .customRenderer = &bgfxRenderer,
-        .customTexture = &bgfxTexture
+        .customTexture = &bgfxTexture,
         UIMGUI_INIT_INFO_DEFAULT_DIRS,
     };
 }
