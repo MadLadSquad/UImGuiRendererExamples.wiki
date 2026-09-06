@@ -6,10 +6,18 @@ In your root project directory, clone [bgfx.cmake](https://github.com/bkaradzic/
 ```
 user $ git clone https://github.com/bkaradzic/bgfx.cmake --recursive
 ```
+
 Next, in your `Config/cmake/UImGuiDemo.cmake`, make sure your custom setup and compile steps look like this:
 ```cmake
 function(custom_setup_step)
-    add_subdirectory(bgfx.cmake/)
+    # bgfx.cmake declares these with option(), and CMP0077 makes option() defer to a variable that already
+    # exists, so setting them here wins without editing anything inside the bgfx.cmake checkout
+    set(BGFX_CONFIG_MULTITHREADED OFF CACHE BOOL "" FORCE)
+    set(BGFX_BUILD_TOOLS          OFF CACHE BOOL "" FORCE)
+    set(BGFX_BUILD_EXAMPLES       OFF CACHE BOOL "" FORCE)
+    set(BGFX_INSTALL              OFF CACHE BOOL "" FORCE)
+
+    add_subdirectory(bgfx.cmake/ EXCLUDE_FROM_ALL)
 
     if(EMSCRIPTEN)
         # bx.cmake adds -msse4.2 as PUBLIC, which propagates to bimg_encode via
@@ -39,16 +47,25 @@ function(custom_compile_step)
     include_directories(bgfx.cmake/bgfx/include bgfx.cmake/bx/include bgfx.cmake/bimg/include)
 endfunction()
 ```
-In `bgfx.cmake/CMakeLists.txt`, make sure to explicitly disable `BGFX_CONFIG_MULTITHREADED`:
-```cmake
-option(BGFX_CONFIG_MULTITHREADED "Build bgfx with multithreaded configuration" OFF)
-```
 
 > [!CAUTION]
-> Leaving `BGFX_CONFIG_MULTITHREADED` enabled will result in nothing being output to the screen, as the example backend code is not written to be used in a multithreaded configuration.
+> `BGFX_CONFIG_MULTITHREADED` must be `OFF`. Leaving it enabled will result in nothing being output to the
+> screen, as the example backend code is not written to be used in a multithreaded configuration.
 
 > [!TIP]
-> For faster compile times, you can also disable `BGFX_BUILD_TOOLS`, `BGFX_BUILD_EXAMPLES` and `BGFX_INSTALL`.
+> `BGFX_BUILD_TOOLS`, `BGFX_BUILD_EXAMPLES` and `BGFX_INSTALL` are turned off purely to save build time.
+> The example backend renders dear imgui with the pre-compiled shader blobs in `vs_ocornut_imgui.bin.h` and
+> `fs_ocornut_imgui.bin.h` through `BGFX_EMBEDDED_SHADER`, so `shaderc` is never needed to build it.
+
+> [!IMPORTANT]
+> `EXCLUDE_FROM_ALL` on the `add_subdirectory` call is what keeps the build to the targets you actually
+> link. Without it, the default `all` target additionally builds `bimg_decode` and `bimg_encode`, which
+> nothing here uses - they exist for the `texturec` tool and the bgfx examples, both disabled above.
+>
+> That is not only wasted build time. `bimg_decode` compiles bimg's vendored copy of libavif, whose
+> `src/io.c` uses `static_assert` without including `<assert.h>`. `static_assert` only became a keyword in
+> C23, so on a libc that does not pull `assert.h` in transitively the way glibc does - notably emscripten's -
+> the file fails to compile and takes the whole build down with it. Clang builds on macOS hit the same thing.
 
 ### Integrating the renderer
 In `Source/Instance.hpp`, include the bgfx renderer:
@@ -56,6 +73,13 @@ In `Source/Instance.hpp`, include the bgfx renderer:
 #include <UImGuiRendererExamples/bgfx/bgfx.hpp>
 ```
 And create an instance of the `UImGuiRendererExamples::BGFXRenderer` class as a member variable inside the `UImGuiDemo::Instance` class.
+
+> [!IMPORTANT]
+> Setting `renderer: custom` also points the *texture* backend at the custom slot, because
+> `RendererInternal::loadConfig` sets `textureRendererType` from `rendererType`. If you register a custom
+> renderer without also registering a custom texture, every `UImGui::Texture` fails with
+> "Invalid custom renderer backend!". Unless you redirect `UImGui::Renderer::data().textureRendererType` at
+> one of the built-in backends, follow the "Integrating the custom texture" section below as well.
 
 After that, in `Source/Instance.cpp`, make sure your constructor looks like this:
 ```cpp
